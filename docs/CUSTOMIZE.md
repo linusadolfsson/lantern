@@ -10,6 +10,8 @@ Open the menu at your name and choose **Appearance**. An admin sets this for eve
 - a typeface for text and one for headings, from a short list that reads well
 - the headline and the text on the start page
 
+![The Appearance page](images/appearance.jpg)
+
 Changes show at once on your own screen, and reach everyone else when you press Save. Pictures are made small in the browser and kept in the database, so they cost nothing and need no file storage.
 
 The typefaces come from Google Fonts: when one is chosen, each visitor's browser fetches it from Google. Leave both on the standard choice if you do not want that.
