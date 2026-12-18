@@ -1,0 +1,13 @@
+# Your own settings and the built site never go into the repository
+studio.config.json
+site/
+node_modules/
+.firebase/
+*.log
+.DS_Store
+.test-site/
+.test-shots/
+demo/
+.demo-build/
+# Files made from your own documents
+import/
