@@ -1,0 +1,12 @@
+{
+  "contentSnapshot": {
+    "chapter.world2.name": "The Clockworks",
+    "level.world2-1.title": "The first gear",
+    "level.world2-1.meaning": "Light now has to be carried.",
+    "level.world2-1.flow": "A lift puzzle with one moving platform.",
+    "level.world2-1.player": "Carry, place, time."
+  },
+  "records": [
+    { "id": "import-beat-1", "biome": "world2", "level": "1", "type": "story", "title": "The lamp is too heavy", "description": "Wren has to put the lamp down to climb, and looks back at it.", "confidence": "provisional", "delivery": "In-game", "dependencies": "", "status": "To define", "owner": "", "next": "", "question": "" }
+  ]
+}
