@@ -1,0 +1,700 @@
+{
+ "schema": "workspace-design-base-1",
+ "captured": "2026-12-18",
+ "sources": {},
+ "sourceText": {},
+ "topics": [
+  {
+   "id": "vision",
+   "title": "Vision and pillars",
+   "category": "overview",
+   "order": 10,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.vision.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.vision.0"
+    },
+    {
+     "t": "h",
+     "k": "d.vision.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.vision.1"
+    },
+    {
+     "t": "h",
+     "k": "d.vision.h2"
+    },
+    {
+     "t": "p",
+     "k": "d.vision.2"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "audience",
+   "title": "Audience and platforms",
+   "category": "overview",
+   "order": 20,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.audience.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.audience.0"
+    },
+    {
+     "t": "h",
+     "k": "d.audience.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.audience.1"
+    },
+    {
+     "t": "h",
+     "k": "d.audience.h2"
+    },
+    {
+     "t": "p",
+     "k": "d.audience.2"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "core-loop",
+   "title": "Core loop",
+   "category": "loop",
+   "order": 30,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.core-loop.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.core-loop.0"
+    },
+    {
+     "t": "h",
+     "k": "d.core-loop.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.core-loop.1"
+    },
+    {
+     "t": "h",
+     "k": "d.core-loop.h2"
+    },
+    {
+     "t": "p",
+     "k": "d.core-loop.2"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "structure",
+   "title": "Campaign structure",
+   "category": "loop",
+   "order": 40,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.structure.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.structure.0"
+    },
+    {
+     "t": "h",
+     "k": "d.structure.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.structure.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "char-player1",
+   "title": "Player 1",
+   "category": "characters",
+   "order": 50,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.char-player1.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player1.0"
+    },
+    {
+     "t": "h",
+     "k": "d.char-player1.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player1.1"
+    },
+    {
+     "t": "h",
+     "k": "d.char-player1.h2"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player1.2"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "char-player2",
+   "title": "Player 2",
+   "category": "characters",
+   "order": 60,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.char-player2.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player2.0"
+    },
+    {
+     "t": "h",
+     "k": "d.char-player2.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player2.1"
+    },
+    {
+     "t": "h",
+     "k": "d.char-player2.h2"
+    },
+    {
+     "t": "p",
+     "k": "d.char-player2.2"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "movement",
+   "title": "Movement",
+   "category": "abilities",
+   "order": 70,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.movement.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.movement.0"
+    },
+    {
+     "t": "h",
+     "k": "d.movement.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.movement.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "world-rules",
+   "title": "World rules",
+   "category": "infection",
+   "order": 80,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.world-rules.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.world-rules.0"
+    },
+    {
+     "t": "h",
+     "k": "d.world-rules.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.world-rules.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "worlds",
+   "title": "Worlds overview",
+   "category": "levels",
+   "order": 90,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.worlds.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.worlds.0"
+    },
+    {
+     "t": "h",
+     "k": "d.worlds.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.worlds.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "enemy-rules",
+   "title": "Enemy design rules",
+   "category": "enemies",
+   "order": 100,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.enemy-rules.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.enemy-rules.0"
+    },
+    {
+     "t": "h",
+     "k": "d.enemy-rules.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.enemy-rules.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "home",
+   "title": "Home and progression",
+   "category": "sanctuary",
+   "order": 110,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.home.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.home.0"
+    },
+    {
+     "t": "h",
+     "k": "d.home.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.home.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "health",
+   "title": "Health and checkpoints",
+   "category": "health",
+   "order": 120,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.health.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.health.0"
+    },
+    {
+     "t": "h",
+     "k": "d.health.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.health.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "saving",
+   "title": "Saving and replay",
+   "category": "health",
+   "order": 130,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.saving.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.saving.0"
+    },
+    {
+     "t": "h",
+     "k": "d.saving.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.saving.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "story-summary",
+   "title": "Story summary",
+   "category": "narrative",
+   "order": 140,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.story-summary.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.story-summary.0"
+    },
+    {
+     "t": "h",
+     "k": "d.story-summary.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.story-summary.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "art-direction",
+   "title": "Art direction",
+   "category": "presentation",
+   "order": 150,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.art-direction.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.art-direction.0"
+    },
+    {
+     "t": "h",
+     "k": "d.art-direction.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.art-direction.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "audio-direction",
+   "title": "Audio direction",
+   "category": "presentation",
+   "order": 160,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.audio-direction.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.audio-direction.0"
+    },
+    {
+     "t": "h",
+     "k": "d.audio-direction.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.audio-direction.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "ui",
+   "title": "UI and HUD",
+   "category": "presentation",
+   "order": 170,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.ui.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.ui.0"
+    },
+    {
+     "t": "h",
+     "k": "d.ui.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.ui.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "accessibility",
+   "title": "Accessibility",
+   "category": "presentation",
+   "order": 180,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.accessibility.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.accessibility.0"
+    },
+    {
+     "t": "h",
+     "k": "d.accessibility.h1"
+    },
+    {
+     "t": "p",
+     "k": "d.accessibility.1"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  },
+  {
+   "id": "level-pipeline",
+   "title": "How a level is made",
+   "category": "pipelines",
+   "order": 190,
+   "designStatus": "draft",
+   "implStatus": "not_assessed",
+   "blocks": [
+    {
+     "t": "h",
+     "k": "d.level-pipeline.h0"
+    },
+    {
+     "t": "p",
+     "k": "d.level-pipeline.0"
+    }
+   ],
+   "sources": [],
+   "imported": false,
+   "jira": [],
+   "owner": ""
+  }
+ ],
+ "content": {
+  "ui.dhome.kicker": "Game design document",
+  "ui.dhome.title": "How the game plays",
+  "ui.dhome.lede": "The main place for how the game plays and how it is built. Story and levels live in Narrative.",
+  "d.vision.h0": "The game in two sentences",
+  "d.vision.0": "Say what the player does and why it feels good. If it takes more than two sentences, it is not clear yet.",
+  "d.vision.h1": "Pillars",
+  "d.vision.1": "Three to five rules every feature must serve. A good pillar lets you say no to an idea.",
+  "d.vision.h2": "What the game is not",
+  "d.vision.2": "The nearby games you are not making. This saves more arguments than the pillars do.",
+  "d.audience.h0": "Who it is for",
+  "d.audience.0": "One or two real kinds of player, and what they played last.",
+  "d.audience.h1": "Platforms and targets",
+  "d.audience.1": "Each platform, its frame rate and resolution target, and what input it must support.",
+  "d.audience.h2": "Length and price",
+  "d.audience.2": "Expected playtime for a first run, and the price point you are designing towards.",
+  "d.core-loop.h0": "Second to second",
+  "d.core-loop.0": "What the hands are doing.",
+  "d.core-loop.h1": "Minute to minute",
+  "d.core-loop.1": "What a single challenge looks like from start to reward.",
+  "d.core-loop.h2": "Hour to hour",
+  "d.core-loop.2": "What changes across a session: new abilities, new places, rising stakes.",
+  "d.structure.h0": "How the game is divided",
+  "d.structure.0": "Acts, worlds and levels, and what marks the border between them. Narrative holds the detail; this page holds the rule.",
+  "d.structure.h1": "Pacing",
+  "d.structure.1": "Where the game is intense, where it rests, and how often something new is introduced.",
+  "d.char-player1.h0": "Who they are",
+  "d.char-player1.0": "Name, role and what they want.",
+  "d.char-player1.h1": "What they can do",
+  "d.char-player1.1": "Their moves at the start of the game, and what they gain.",
+  "d.char-player1.h2": "How they feel to control",
+  "d.char-player1.2": "Weight, speed and responsiveness, in plain words.",
+  "d.char-player2.h0": "Who they are",
+  "d.char-player2.0": "Leave this page empty, or delete it, if the game is for one player.",
+  "d.char-player2.h1": "What they can do",
+  "d.char-player2.1": "What the second player does that the first cannot.",
+  "d.char-player2.h2": "Playing alone",
+  "d.char-player2.2": "What happens to this character when only one person plays.",
+  "d.movement.h0": "The basic moves",
+  "d.movement.0": "Run, jump and whatever else is always available.",
+  "d.movement.h1": "Rules",
+  "d.movement.1": "What always happens and what never happens. Write numbers once they exist.",
+  "d.world-rules.h0": "The systems the world runs on",
+  "d.world-rules.0": "Hazards, physics, day and night, anything that behaves the same everywhere.",
+  "d.world-rules.h1": "What the player can change",
+  "d.world-rules.1": "What reacts to the player, and what stays changed.",
+  "d.worlds.h0": "The worlds in order",
+  "d.worlds.0": "One line each: mood, the mechanic it introduces, and why it comes where it does.",
+  "d.worlds.h1": "What every level needs",
+  "d.worlds.1": "The checklist a level must pass before it counts as designed.",
+  "d.enemy-rules.h0": "What an enemy is for",
+  "d.enemy-rules.0": "Each enemy should teach or test one thing.",
+  "d.enemy-rules.h1": "Shared behavior",
+  "d.enemy-rules.1": "How enemies notice the player, how they take damage, and how they are removed.",
+  "d.home.h0": "The place the player returns to",
+  "d.home.0": "What it is, how it changes, and why the player wants to come back.",
+  "d.home.h1": "Rewards",
+  "d.home.1": "What the player collects or unlocks, and what each is worth.",
+  "d.health.h0": "Health",
+  "d.health.0": "How much, how it is lost and how it comes back.",
+  "d.health.h1": "Failing",
+  "d.health.1": "What the player loses on failure, and where they restart.",
+  "d.saving.h0": "Saving",
+  "d.saving.0": "When the game saves and what it remembers.",
+  "d.saving.h1": "Replay",
+  "d.saving.1": "What can be played again, and what changes the second time.",
+  "d.story-summary.h0": "The story in one paragraph",
+  "d.story-summary.0": "Narrative holds the full story. This page is the version every discipline should know.",
+  "d.story-summary.h1": "How the story is told",
+  "d.story-summary.1": "Cutscenes, environment, dialogue, or none of them.",
+  "d.art-direction.h0": "The look in three words",
+  "d.art-direction.0": "And one picture that proves it.",
+  "d.art-direction.h1": "Rules",
+  "d.art-direction.1": "Shapes, color, scale and what is never shown.",
+  "d.audio-direction.h0": "Music",
+  "d.audio-direction.0": "When there is music, when there is not, and what it is for.",
+  "d.audio-direction.h1": "Sound",
+  "d.audio-direction.1": "What the player must always be able to hear.",
+  "d.ui.h0": "What is on screen during play",
+  "d.ui.0": "And what is deliberately left off.",
+  "d.ui.h1": "Menus",
+  "d.ui.1": "The screens that exist and how they connect. The flowcharts hold the detail.",
+  "d.accessibility.h0": "What every player can change",
+  "d.accessibility.0": "Controls, text size, color, difficulty, subtitles.",
+  "d.accessibility.h1": "What we test for",
+  "d.accessibility.1": "The checks made before each milestone.",
+  "d.level-pipeline.h0": "From idea to shipped",
+  "d.level-pipeline.0": "The steps a level goes through, who owns each one, and what done means at each step."
+ },
+ "questions": []
+}

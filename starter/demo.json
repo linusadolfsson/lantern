@@ -1,0 +1,140 @@
+{
+ "schema": "workspace-demo-1",
+ "about": "A small made-up game, Lumen, so a new workspace has something to look at. Added by the Set up button when the box is ticked, removed under Settings.",
+ "content": {
+  "act.a1.arc": "The city sleeps",
+  "act.a2.arc": "Light has to be carried",
+  "act.a3.arc": "Dawn",
+  "home.title": "Lumen: the story of the game",
+  "home.intro": "An example. A lamplighter climbs a sleeping city and wakes it one street at a time. Replace all of this with your own game.",
+  "chapter.intro.name": "The last lamp",
+  "chapter.sanctuary.name": "The Workshop",
+  "chapter.world1.name": "Old Town",
+  "chapter.world1.theme": "Narrow streets and rooftops. The player learns to light lamps and to read where the dark is.",
+  "chapter.world2.name": "The Clockworks",
+  "chapter.world2.theme": "Moving machinery. Light now has to be carried and timed.",
+  "chapter.finale.name": "The Lighthouse",
+  "level.intro-Special.title": "Everything goes dark",
+  "level.intro-Special.meaning": "The city loses its light in one night. Wren is the only one still awake.",
+  "level.intro-Special.flow": "A short playable walk through the dark square. No enemies. Ends when the first lamp is lit.",
+  "level.intro-Special.player": "Walk, look, light one lamp. The player learns that light is the goal before learning anything else.",
+  "level.world1-1.title": "First street",
+  "level.world1-1.meaning": "Wren finds that a lit lamp wakes the people near it.",
+  "level.world1-1.flow": "Three lamps in a row, each a little harder to reach. A neighbor wakes at the end and opens the gate.",
+  "level.world1-1.player": "Jump, climb, light. No timing pressure yet.",
+  "level.world1-2.title": "Over the roofs",
+  "level.world1-2.meaning": "The dark is not empty. Something moves in it and puts lamps out.",
+  "level.world1-2.flow": "Rooftop route with the first Snuffer. The player relights a lamp for the first time.",
+  "level.world1-2.player": "Introduces the Snuffer and the idea that progress can be undone if you leave a lamp unguarded.",
+  "level.world1-4.title": "The market at night",
+  "level.world1-4.meaning": "Light can be shared: one lamp can light the next.",
+  "level.world1-4.flow": "A wide square with lamps on lines. Lighting them in the right order sends the flame across.",
+  "level.world1-4.player": "Introduces chaining. The first level with more than one route.",
+  "level.world1-Boss.title": "The Bellkeeper",
+  "level.world1-Boss.meaning": "The first person who does not want to be woken.",
+  "level.world1-Boss.flow": "Three phases around the bell tower. Each phase ends when the tower lamp is lit one floor higher.",
+  "level.world1-Boss.player": "Tests jumping, relighting under pressure and chaining."
+ },
+ "stages": {
+  "intro-Special": {
+   "overall": 2,
+   "n": 4,
+   "g": 1,
+   "overallNote": "",
+   "nDriver": "Loss",
+   "gDriver": ""
+  },
+  "world1-1": {
+   "overall": 2,
+   "n": 2,
+   "g": 2,
+   "overallNote": "",
+   "nDriver": "",
+   "gDriver": "First lamps"
+  },
+  "world1-2": {
+   "overall": 3,
+   "n": 3,
+   "g": 3,
+   "overallNote": "",
+   "nDriver": "The dark is alive",
+   "gDriver": "First enemy"
+  },
+  "world1-4": {
+   "overall": 3,
+   "n": 2,
+   "g": 4,
+   "overallNote": "",
+   "nDriver": "",
+   "gDriver": "Chaining"
+  },
+  "world1-Boss": {
+   "overall": 5,
+   "n": 4,
+   "g": 5,
+   "overallNote": "",
+   "nDriver": "Someone resists",
+   "gDriver": "Boss"
+  }
+ },
+ "records": [
+  {
+   "id": "demo-beat-1",
+   "biome": "world1",
+   "level": "1",
+   "type": "story",
+   "title": "The first neighbor wakes",
+   "description": "An old baker wakes when the third lamp is lit, thanks Wren and opens the gate. No words, only gesture.",
+   "confidence": "provisional",
+   "delivery": "In-game",
+   "dependencies": "",
+   "status": "To define",
+   "owner": "",
+   "next": "",
+   "question": ""
+  },
+  {
+   "id": "demo-beat-2",
+   "biome": "world1",
+   "level": "2",
+   "type": "story",
+   "title": "A lamp goes out behind you",
+   "description": "The camera holds on a lit lamp as a Snuffer reaches it. The player sees the cost before meeting the enemy.",
+   "confidence": "provisional",
+   "delivery": "Environment",
+   "dependencies": "Snuffer enemy",
+   "status": "To define",
+   "owner": "",
+   "next": "",
+   "question": ""
+  }
+ ],
+ "risks": [
+  {
+   "title": "Dark levels are hard to read on small screens",
+   "what": "Most of the game is lit by a few lamps. On a handheld in daylight the player may not see platforms.",
+   "plan": "Test the first street on a handheld in a bright room before building more levels. Decide a minimum brightness.",
+   "area": "Art",
+   "likelihood": 2,
+   "impact": 3,
+   "status": "open",
+   "owner": ""
+  }
+ ],
+ "issues": [
+  {
+   "title": "Wren can light a lamp through a wall",
+   "note": "Seen in First street, at the second lamp. The reach check ignores walls.",
+   "area": "Levels",
+   "ms": "",
+   "jira": "",
+   "status": "open"
+  }
+ ],
+ "questions": [
+  {
+   "target": "content:level.world1-2.meaning",
+   "text": "Example question: should the player meet the Snuffer before or after seeing a lamp go out?"
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+ "schema": "workspace-base-1",
+ "sourceDate": "2026-12-18",
+ "structure": {
+  "acts": [
+   {
+    "id": "a1",
+    "chapters": [
+     "intro",
+     "sanctuary",
+     "world1"
+    ]
+   },
+   {
+    "id": "a2",
+    "chapters": [
+     "world2"
+    ]
+   },
+   {
+    "id": "a3",
+    "chapters": [
+     "finale"
+    ]
+   }
+  ],
+  "chapters": {
+   "intro": {
+    "kind": "special",
+    "levels": [
+     "intro-Special"
+    ]
+   },
+   "sanctuary": {
+    "kind": "special",
+    "levels": [
+     "sanctuary-Special"
+    ]
+   },
+   "world1": {
+    "kind": "biome",
+    "levels": [
+     "world1-1",
+     "world1-2",
+     "world1-4",
+     "world1-Boss"
+    ]
+   },
+   "world2": {
+    "kind": "biome",
+    "levels": [
+     "world2-1",
+     "world2-2",
+     "world2-4",
+     "world2-Boss"
+    ]
+   },
+   "finale": {
+    "kind": "single",
+    "levels": [
+     "finale-1"
+    ]
+   }
+  },
+  "order": [
+   "intro-Special",
+   "sanctuary-Special",
+   "world1-1",
+   "world1-2",
+   "world1-4",
+   "world1-Boss",
+   "world2-1",
+   "world2-2",
+   "world2-4",
+   "world2-Boss",
+   "finale-1"
+  ],
+  "returnsAfter": [
+   "world1-1",
+   "world1-2",
+   "world1-4",
+   "world1-Boss",
+   "world2-1",
+   "world2-2",
+   "world2-4",
+   "world2-Boss",
+   "finale-1"
+  ],
+  "rootCavernAfter": "",
+  "storyTitles": {
+   "story": "The story"
+  },
+  "storyIntros": {
+   "story": "The whole story in prose, for the team."
+  },
+  "levelLabels": {
+   "world1-4": "Level 3",
+   "world2-4": "Level 3",
+   "finale-1": "Level"
+  }
+ },
+ "baseline": [],
+ "content": {
+  "home.kicker": {
+   "value": "Narrative",
+   "original": "Narrative",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "home.title": {
+   "value": "The story of the game",
+   "original": "The story of the game",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "home.intro": {
+   "value": "Every level, what it means and how it plays. Start by renaming the worlds and levels.",
+   "original": "Every level, what it means and how it plays. Start by renaming the worlds and levels.",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "story.h.0": {
+   "value": "Beginning",
+   "original": "Beginning",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "story.0": {
+   "value": "Write the story here.",
+   "original": "Write the story here.",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a1.arc": {
+   "value": "Setting out",
+   "original": "Setting out",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a1.desc": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a2.arc": {
+   "value": "The road",
+   "original": "The road",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a2.desc": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a3.arc": {
+   "value": "The end",
+   "original": "The end",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "act.a3.desc": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.intro.name": {
+   "value": "Opening",
+   "original": "Opening",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.intro.theme": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.intro-Special.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.intro-Special.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.intro-Special.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.intro-Special.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.sanctuary.name": {
+   "value": "Home",
+   "original": "Home",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.sanctuary.theme": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.sanctuary-Special.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.sanctuary-Special.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.sanctuary-Special.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.sanctuary-Special.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.world1.name": {
+   "value": "First world",
+   "original": "First world",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.world1.theme": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-1.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-1.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-1.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-1.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-2.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-2.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-2.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-2.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-4.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-4.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-4.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-4.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-Boss.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-Boss.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-Boss.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world1-Boss.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.world2.name": {
+   "value": "Second world",
+   "original": "Second world",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.world2.theme": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-1.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-1.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-1.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-1.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-2.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-2.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-2.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-2.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-4.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-4.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-4.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-4.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-Boss.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-Boss.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-Boss.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.world2-Boss.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.finale.name": {
+   "value": "Finale",
+   "original": "Finale",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "chapter.finale.theme": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.finale-1.title": {
+   "value": "Untitled",
+   "original": "Untitled",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.finale-1.meaning": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.finale-1.flow": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  },
+  "level.finale-1.player": {
+   "value": "",
+   "original": "",
+   "updatedBy": "seed",
+   "updatedAt": 1
+  }
+ },
+ "stages": {
+  "intro-Special": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "sanctuary-Special": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world1-1": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world1-2": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world1-4": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world1-Boss": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world2-1": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world2-2": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world2-4": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "world2-Boss": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  },
+  "finale-1": {
+   "intensity": {
+    "overall": 0,
+    "n": 0,
+    "g": 0,
+    "overallNote": "",
+    "nDriver": "",
+    "gDriver": ""
+   },
+   "notes": {
+    "status": "To define",
+    "owner": "",
+    "next": "",
+    "dependencies": "",
+    "question": "",
+    "confidence": "provisional"
+   }
+  }
+ },
+ "records": [],
+ "decisions": {},
+ "shots": {},
+ "members": {},
+ "docs": {
+  "story": {
+   "title": "The story",
+   "intro": "The whole story in prose, for the team.",
+   "kind": "prose",
+   "order": 1,
+   "blocks": [
+    {
+     "t": "h",
+     "k": "story.h.0"
+    },
+    {
+     "t": "p",
+     "k": "story.0"
+    }
+   ]
+  }
+ }
+}
