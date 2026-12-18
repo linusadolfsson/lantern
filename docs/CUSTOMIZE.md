@@ -1,5 +1,19 @@
 # Making it yours
 
+## How it looks
+
+Open the menu at your name and choose **Appearance**. An admin sets this for everyone:
+
+- a background tone, and an accent color for each part of the workspace
+- a background picture, with a slider for how much it is darkened
+- your logo and the icon in the browser tab
+- a typeface for text and one for headings, from a short list that reads well
+- the headline and the text on the start page
+
+Changes show at once on your own screen, and reach everyone else when you press Save. Pictures are made small in the browser and kept in the database, so they cost nothing and need no file storage.
+
+The typefaces come from Google Fonts: when one is chosen, each visitor's browser fetches it from Google. Leave both on the standard choice if you do not want that.
+
 ## Name, domain and labels
 
 Everything that names your studio, your game or your partner comes from `studio.config.json`. Change it and run `npm run deploy`.
