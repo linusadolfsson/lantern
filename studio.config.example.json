@@ -1,0 +1,25 @@
+{
+  "studio": "Example Studio",
+  "studioShort": "EXAMPLE",
+  "game": "Our Game",
+  "home": "Home",
+  "domain": "examplestudio.com",
+  "partner": "Publisher",
+  "partnerLong": "Publisher Inc.",
+  "partnerDomain": "publisher.com",
+  "partnerGroup": "partners@examplestudio.com",
+  "siteUrl": "",
+  "jiraBase": "",
+  "jiraKey": "GAME",
+  "dbLocation": "eur3",
+  "region": "europe-west1",
+  "slack": false,
+  "firebase": {
+    "apiKey": "PASTE_FROM_FIREBASE_CONSOLE",
+    "authDomain": "your-project.firebaseapp.com",
+    "projectId": "your-project",
+    "storageBucket": "your-project.firebasestorage.app",
+    "messagingSenderId": "000000000000",
+    "appId": "PASTE_FROM_FIREBASE_CONSOLE"
+  }
+}

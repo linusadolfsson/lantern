@@ -1,0 +1,24 @@
+{
+  "name": "lantern-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A shared workspace for a game team: story, design, production, marketing, media and playtests in one place.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/go.js",
+    "init": "node tools/init.js",
+    "check": "node tools/check.js",
+    "build": "node setup.js",
+    "deploy": "node tools/go.js",
+    "deploy:all": "node tools/go.js --video",
+    "starter": "node tools/make-starter.js",
+    "test": "node test/structure.test.js && node test/sync.test.js && node test/browser.test.js",
+    "test:sync": "node test/sync.test.js",
+    "demo": "node tools/make-demo.js",
+    "validate": "node tools/validate.js",
+    "test:structure": "node test/structure.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
