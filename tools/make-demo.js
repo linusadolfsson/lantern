@@ -34,6 +34,8 @@ demo.records.forEach(x => { db['records/' + x.id] = st(Object.assign({ demo: tru
 demo.risks.forEach((x, i) => { db['risks/demo-risk-' + i] = st(Object.assign({ demo: true, internal: false, n: i + 1, createdBy: by, createdAt: at }, x)); db['meta/demo'].docs.push('risks/demo-risk-' + i); });
 demo.issues.forEach((x, i) => { db['issues/demo-issue-' + i] = st(Object.assign({ demo: true, internal: false, n: i + 1 }, x)); db['meta/demo'].docs.push('issues/demo-issue-' + i); });
 demo.questions.forEach((q, i) => { db['comments/demo-q-' + i] = { demo: true, target: q.target, kind: 'question', for: '', text: q.text, by, at, resolved: false, parent: null, quote: null }; db['meta/demo'].docs.push('comments/demo-q-' + i); });
+/* The demo wears a look of its own, set the way an admin would set it under Appearance. */
+db['meta/look'] = st(JSON.parse(fs.readFileSync(path.join(root, 'assets', 'demo-look.json'), 'utf8')));
 /* People from outside the studio, one per role, so the demo can be seen through their eyes. */
 const ROLES = [['admin', 'Studio admin', 'you@example.com', 'You'], ['editor', 'Publisher, may edit', 'editor@publisher.example', 'Publisher Editor'], ['commenter', 'Publisher, may comment', 'commenter@publisher.example', 'Publisher Commenter'], ['viewer', 'Guest, read only', 'viewer@publisher.example', 'Guest Viewer']];
 ROLES.slice(1).forEach(r => { db['members/' + r[2]] = { role: r[0], name: r[3], addedBy: by, addedAt: at, source: 'manual' }; });
