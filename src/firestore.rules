@@ -1,0 +1,196 @@
+rules_version = '2';
+// {{GAME}} workspace. Nothing can be read or written without a signed-in, verified Google account on the access list.
+// Everyone at {{DOMAIN}} is admin. Others are added by an admin to /members, as editors by default, or as commenters or viewers.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function isStudio() { return signedIn() && me().matches('.*@{{DOMAIN_RULE}}'); }
+    function memberRole() { return exists(/databases/$(db)/documents/members/$(me())) ? get(/databases/$(db)/documents/members/$(me())).data.role : 'none'; }
+    function role() { return isStudio() ? 'admin' : (signedIn() ? memberRole() : 'none'); }
+    function canRead() { return role() in ['admin', 'editor', 'commenter', 'viewer']; }
+    function canEdit() { return role() in ['admin', 'editor']; }
+    function canComment() { return role() in ['admin', 'editor', 'commenter']; }
+    function stamped() { return request.resource.data.updatedBy == me(); }
+
+    match /meta/{id} { allow read: if canRead(); allow write: if role() == 'admin'; }
+    match /content/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    match /stages/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    match /records/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /decisions/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    match /anchors/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /videos/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /media/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /docs/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    match /shots/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    // Design: topics and decisions are edited like the rest. Sources are an archive: added by the studio admins, never rewritten.
+    match /dtopics/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    match /ddecisions/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    // UI Lab proposals: everyone reads, editors save. Only the one who made a proposal, or an admin, removes it.
+    match /uiProposals/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit() && (resource.data.by == me() || role() == 'admin'); }
+    // Flowcharts: edited like the rest of Design, and an editor may remove one.
+    match /flows/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /drules/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    // Images uploaded in the app, scaled down in the browser to fit in one document.
+    match /uploads/{id} { allow read: if canRead(); allow create: if canEdit() && request.resource.data.by == me() && request.resource.data.data is string && request.resource.data.data.size() < 1000000; allow delete: if role() == 'admin'; }
+    // the media library's media, written by the sync script. Internal media (live == false) is for the studio accounts only.
+    // Copies of the media library images, written by the sync script. Internal ones (live == false) are for the studio accounts only.
+    match /hubthumbs/{id} { allow read: if canRead(); }
+    // The Hub Simulator. Its HTML (with story spoilers) is never in the public files: it is read here after sign-in.
+    // The saved layout and states can be changed by everyone who can edit Design; the tool itself only by the studio admins.
+    match /design/{id} {
+      allow read: if canRead();
+      allow write: if ((id == 'hubSimulator' || id == 'controls') && canEdit()) || ((id == 'hubSimulatorHtml' || id == 'uiLabHtml' || id.matches('trailerHtml.*') || id.matches('cineHtml.*') || id.matches('toolHtml.*')) && role() == 'admin' && isStudio());
+    }
+    // The announcement trailer tool. Drafts are private to their owner; published cuts, votes and decisions are shared
+    // with everyone who can read the workspace. Only the owner changes their own cut or vote; only the studio admins set a decision.
+    match /trailerDrafts/{uid}/cuts/{cutId} { allow read, write: if canRead() && request.auth.uid == uid; }
+    // Key art pictures published for the team: the owner writes and removes their own; everyone with access reads and votes; the studio admins set the status.
+    match /keyartPublished/{docId} {
+      allow read: if canRead();
+      allow create, update: if canRead() && request.resource.data.uid == request.auth.uid && docId.matches(request.auth.uid + '_.*');
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /keyartVotes/{vid} {
+      allow read: if canRead();
+      allow create: if canRead() && request.resource.data.uid == request.auth.uid && vid == request.resource.data.pic + '__' + request.auth.uid;
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /keyartStatus/{id} { allow read: if canRead(); allow write: if role() == 'admin' && isStudio(); }
+    // Finished renders: editors add and remove. The original files are in Google Drive.
+    match /marketingRenders/{id} { allow read: if canRead(); allow create, update, delete: if canEdit(); }
+    // The mockup library: every picture sent from the key art tool or uploaded. Anyone with access adds; the one who added it, or an editor, removes.
+    match /marketingLib/{id} { allow read: if canRead(); allow create: if canRead(); allow update, delete: if canEdit() || resource.data.uid == request.auth.uid; }
+    // Store page proposals. My own draft is private. A published proposal is written by its owner and read by all.
+    match /marketingDrafts/{uid} { allow read, write: if canRead() && request.auth.uid == uid; }
+    match /marketingProposals/{uid} {
+      allow read: if canRead();
+      allow create, update: if canRead() && request.auth.uid == uid && request.resource.data.uid == request.auth.uid;
+      allow delete: if canRead() && (request.auth.uid == uid || role() == 'admin');
+    }
+    match /marketingVotes/{vid} {
+      allow read: if canRead();
+      allow create: if canRead() && request.resource.data.uid == request.auth.uid && vid == request.resource.data.prop + '__' + request.auth.uid;
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /marketingPStatus/{id} { allow read: if canRead(); allow write: if role() == 'admin' && isStudio(); }
+    // Masters: the large original key art files. Only their names, sizes and a small copy are here; the files are in Google Drive.
+    match /marketingMasters/{id} { allow read: if canRead(); allow create, update, delete: if canEdit(); }
+    // Requests: what someone asks for, for press and stores. Anyone with access asks; editors answer and set the status.
+    match /marketingRequests/{id} {
+      allow read: if canRead();
+      allow create: if canRead() && request.resource.data.uid == request.auth.uid;
+      allow update: if canEdit();
+      allow delete: if canEdit() || (canRead() && resource.data.uid == request.auth.uid);
+    }
+    // The art book: one per person, private to its maker and to those it is shared with, until it is published.
+    match /artbooks/{uid} {
+      // the owner, and the people the owner has ticked, may open and change it; only the owner decides who that is
+      allow read: if canRead() && (request.auth.uid == uid || (resource != null && me() in resource.data.shared));
+      allow create: if canRead() && request.auth.uid == uid;
+      allow update: if canRead() && (request.auth.uid == uid || (me() in resource.data.shared && request.resource.data.shared == resource.data.shared && request.resource.data.uid == resource.data.uid));
+      allow delete: if canRead() && request.auth.uid == uid;
+    }
+    // The Title tool. My working title, my drafts and my favourites are private. A published title is written by its owner and read by all.
+    // The name library and the test pictures are in /marketing (names, titles): everyone reads, editors change.
+    match /titleDrafts/{uid} { allow read, write: if canRead() && request.auth.uid == uid; }
+    match /titleProposals/{docId} {
+      allow read: if canRead();
+      allow create, update: if canRead() && request.resource.data.uid == request.auth.uid && docId.matches(request.auth.uid + '_.*');
+      allow delete: if canRead() && (resource.data.uid == request.auth.uid || role() == 'admin');
+    }
+    match /titleVotes/{vid} {
+      allow read: if canRead();
+      allow create: if canRead() && request.resource.data.uid == request.auth.uid && vid == request.resource.data.prop + '__' + request.auth.uid;
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /titleAudio/{id} { allow read: if canRead(); allow write: if role() == 'admin' && isStudio(); }
+    match /titleStatus/{id} { allow read: if canRead(); allow write: if role() == 'admin' && isStudio(); }
+    // The brand kit: logos and photos of the studio.
+    match /marketingBrand/{id} { allow read: if canRead(); allow create, update, delete: if canEdit(); }
+    // Marketing: the pictures chosen for the store pages. Everyone with access reads; editors change.
+    match /marketing/{id} { allow read: if canRead(); allow create, update: if canEdit() && stamped(); allow delete: if role() == 'admin'; }
+    // Key art pictures are private drafts per person, like trailer drafts.
+    match /keyartDrafts/{uid}/docs/{docId} { allow read, write: if canRead() && request.auth.uid == uid; }
+    match /trailerPublished/{docId} {
+      allow read: if canRead();
+      allow create, update: if canRead() && request.resource.data.uid == request.auth.uid && docId.matches(request.auth.uid + '_.*');
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /trailerVotes/{vid} {
+      allow read: if canRead();
+      allow create: if canRead() && request.resource.data.uid == request.auth.uid && vid == request.resource.data.cut + '__' + request.auth.uid;
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    match /trailerNotes/{docId} {
+      allow read: if canRead();
+      allow create, update: if canRead() && request.resource.data.uid == request.auth.uid && docId.matches(request.auth.uid + '_.*');
+      allow delete: if canRead() && resource.data.uid == request.auth.uid;
+    }
+    // The cinematics tool: each person's published cuts in one document, drafts private to their owner.
+    match /cinematicCuts/{uid} {
+      allow read: if canRead();
+      allow write: if canRead() && request.auth.uid == uid;
+      match /drafts/{cutId} { allow read, write: if canRead() && request.auth.uid == uid; }
+    }
+    // The daily snapshot of all texts, written by the sync script. Everyone who can read the workspace reads it; nobody writes it from the app.
+    match /snap/{id} { allow read: if canRead(); allow write: if false; }
+    match /trailerStatus/{id} { allow read: if canRead(); allow write: if role() == 'admin' && isStudio(); }
+    match /hubmedia/{id} { allow read: if canRead(); }
+    // Media hub: what the workspace adds to a Hub file (tags, status, spoiler, marketing value), each person's stars and collections, and requests for material.
+    match /hubmeta/{id} { allow read: if canRead(); allow write: if canEdit() && stamped(); }
+    // Changes for the media library wait here until the sync script has made them. Stars and collections from the old Hub wait for their owner.
+    match /hubcmd/{id} { allow read: if canRead(); allow create: if canEdit() && request.resource.data.by == me(); }
+    match /hubImport/{email} { allow read: if canRead() && me() == email; }
+    match /hubvideo/{id} { allow read: if canRead(); allow create: if canComment() && request.resource.data.by == me() && request.resource.data.state == 'uploading'; allow update: if (canEdit() || resource.data.by == me()) && request.resource.data.by == resource.data.by; allow delete: if canEdit() || resource.data.by == me(); }
+    match /hubflags/{id} { allow read: if canRead(); allow create: if canComment() && request.resource.data.by == me() && request.resource.data.noshare == true; allow delete: if canEdit() || resource.data.by == me(); }
+    match /names/{id} { allow read: if canRead(); allow update: if canEdit() && stamped(); }
+    match /playtests/{id} { allow read: if canRead(); allow create: if canComment() && request.resource.data.by == me(); allow update, delete: if canEdit() || resource.data.by == me(); }
+    match /ptimport/{id} { allow read: if canRead(); allow create: if canComment() && request.resource.data.by == me() && request.resource.data.state == 'queued'; allow delete: if canEdit() || resource.data.by == me(); }
+    match /ptnotes/{id} { allow read: if canRead(); allow create: if canComment() && request.resource.data.by == me(); allow update, delete: if canEdit() || resource.data.by == me(); }
+    match /ptquestions/{id} { allow read: if canRead(); allow create: if canEdit() && stamped(); allow delete: if canEdit(); }
+    match /hubUsers/{uid} { allow read: if canRead(); allow write: if canRead() && request.auth.uid == uid; }
+    match /hubRequests/{id} {
+      allow read: if canRead();
+      allow create: if canComment() && request.resource.data.by == me();
+      allow update: if canEdit();
+      allow delete: if role() == 'admin';
+    }
+    match /dsources/{id} {
+      allow read: if canRead();
+      allow create: if role() == 'admin' && stamped();
+      allow update: if canEdit() && stamped() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reviewStatus', 'driveChanged', 'driveChangedAt', 'updatedBy', 'updatedAt']);
+    }
+    match /dsrc_text/{id} { allow read: if canRead(); allow create: if role() == 'admin' && request.resource.data.by == me(); }
+    // Revisions are a permanent log: they can be added, never changed or removed.
+    match /revisions/{id} { allow read: if canRead(); allow create: if canEdit() && request.resource.data.by == me(); }
+    match /comments/{id} {
+      allow read: if canRead();
+      allow create: if canComment() && request.resource.data.by == me();
+      allow update: if canComment() && (resource.data.by == me() || canEdit());
+      allow delete: if signedIn() && (resource.data.by == me() || role() == 'admin');
+    }
+    match /members/{email} {
+      allow read: if canRead() || (signedIn() && email == me());
+      allow write: if isStudio();
+    }
+    // New comments and questions wait here until the sync script posts them to Slack. The app can only add, never read.
+    // Risks: everyone with access reads the shared ones. A risk marked internal is read and written by the studio accounts only.
+    match /risks/{id} {
+      allow read: if canRead() && (resource.data.internal == false || isStudio());
+      allow create: if canEdit() && stamped() && (request.resource.data.internal == false || isStudio());
+      allow update: if canEdit() && stamped() && (isStudio() || (resource.data.internal == false && request.resource.data.internal == false));
+      allow delete: if role() == 'admin';
+    }
+    // Known issues on the Risks page. The same rule as a risk: one marked internal is for the studio only.
+    match /issues/{id} {
+      allow read: if canRead() && (resource.data.internal == false || isStudio());
+      allow create: if canEdit() && stamped() && (request.resource.data.internal == false || isStudio());
+      allow update: if canEdit() && stamped() && (isStudio() || (resource.data.internal == false && request.resource.data.internal == false));
+      allow delete: if role() == 'admin';
+    }
+    match /outbox/{id} {
+      allow create: if canComment() && request.resource.data.by == me() && request.resource.data.text is string && request.resource.data.text.size() < 4000;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+rules_version = '2';
+// Workspace storage. Same access list as the database: the studio is admin, others are in /members.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function isStudio() { return signedIn() && me().matches('.*@{{DOMAIN_RULE}}'); }
+    function memberRole() { return firestore.exists(/databases/(default)/documents/members/$(me())) ? firestore.get(/databases/(default)/documents/members/$(me())).data.role : 'none'; }
+    function role() { return isStudio() ? 'admin' : (signedIn() ? memberRole() : 'none'); }
+    function canRead() { return role() in ['admin', 'editor', 'commenter', 'viewer']; }
+    function canEdit() { return role() in ['admin', 'editor']; }
+    function canComment() { return role() in ['admin', 'editor', 'commenter']; }
+
+    // Originals of files added in the Media hub. Pictures and video, at most 2 GB, in the uploader's own folder.
+    match /hubup/{uid}/{clip}/{name} {
+      allow read: if canRead();
+      allow create: if canComment() && request.auth.uid == uid && request.resource.size <= 2147483648 && request.resource.contentType.matches('(video|image)/.*');
+      allow delete: if canEdit() || (canComment() && request.auth.uid == uid);
+    }
+    // The light copies and stills. Only the converter writes them.
+    match /hubprev/{name} { allow read: if canRead(); allow delete: if canEdit(); }
+  }
+}
