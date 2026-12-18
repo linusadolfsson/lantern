@@ -2,7 +2,7 @@
 
 A shared workspace for a game team and the people it works with. One private website where the story, the design, production, marketing, media and playtests live together, so nobody has to ask where the latest version is.
 
-**[Try the demo](https://linusadolfsosn.github.io/lantern/)**: the real workspace with an example game, running in your browser. Nothing to install, nothing is saved. Use "See it as" at the bottom to look at it as a studio admin, a publisher or a guest.
+**[Try the demo](https://linusadolfsson.github.io/lantern/)**: the real workspace with an example game, running in your browser. Nothing to install, nothing is saved. Use "See it as" at the bottom to look at it as a studio admin, a publisher or a guest.
 
 ![A walk through the workspace](docs/images/tour.gif)
 
