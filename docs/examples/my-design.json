@@ -1,0 +1,11 @@
+{
+  "schema": "workspace-design-base-1",
+  "captured": "2026-01-01",
+  "sources": {},
+  "sourceText": {},
+  "topics": [
+    { "id": "lamp-carrying", "title": "Carrying the lamp", "category": "abilities", "order": 500, "designStatus": "draft", "implStatus": "not_assessed", "blocks": [ { "t": "h", "k": "d.lamp-carrying.h0" }, { "t": "p", "k": "d.lamp-carrying.0" } ], "sources": [], "imported": true, "jira": [], "owner": "" }
+  ],
+  "content": { "d.lamp-carrying.h0": "What it is", "d.lamp-carrying.0": "The player can pick up one lamp and carry it. While carrying, they cannot climb." },
+  "questions": [ { "id": "import-q-1", "target": "dtopic:lamp-carrying", "for": "", "text": "The notes do not say whether the lamp can be thrown. Can it?" } ]
+}
