@@ -1,0 +1,24 @@
+{
+  "studio": "Your Studio",
+  "studioShort": "STUDIO",
+  "game": "Lumen",
+  "home": "The Workshop",
+  "domain": "examplestudio.com",
+  "partner": "Publisher",
+  "partnerLong": "Publisher Inc.",
+  "partnerDomain": "publisher.com",
+  "partnerGroup": "partners@examplestudio.com",
+  "siteUrl": "",
+  "jiraBase": "",
+  "jiraKey": "GAME",
+  "region": "europe-west1",
+  "slack": false,
+  "firebase": {
+    "apiKey": "test",
+    "authDomain": "test.firebaseapp.com",
+    "projectId": "test-project",
+    "storageBucket": "test-project.firebasestorage.app",
+    "messagingSenderId": "1",
+    "appId": "test"
+  }
+}

@@ -1,0 +1,33 @@
+/* Checks the rules for changing the story structure, without a browser. Run: npm run test:structure */
+const fs = require('fs'), path = require('path');
+const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'public', 'app.js'), 'utf8');
+const i = app.indexOf('function stFix(s) {'), j = app.indexOf('async function stDo(');
+if (i < 0 || j < 0) { console.error('The structure code was not found in app.js.'); process.exit(1); }
+const chOf = k => k.slice(0, k.lastIndexOf('-'));
+const { stOp, stFix } = new Function('chOf', app.slice(i, j) + '; return { stOp, stFix };')(chOf);
+const base = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'starter', 'base.json'), 'utf8')).structure;
+let s = base, fails = 0; const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { fails++; console.log('✗ ' + name + '\n    got  ' + JSON.stringify(got) + '\n    want ' + JSON.stringify(want)); } else console.log('✓ ' + name); };
+const step = (op, a, b, c) => { const r = stOp(s, op, a, b, c); s = r.structure; return r; };
+is('the starter structure survives a tidy-up unchanged in order', stFix(JSON.parse(JSON.stringify(base))).order, base.order);
+is('a world of three levels is labelled Level 1 to 3', ['world1-1', 'world1-2', 'world1-4'].map(k => stFix(JSON.parse(JSON.stringify(base))).levelLabels[k]), ['Level 1', 'Level 2', 'Level 3']);
+let r = step('ch-add', 'a2', 'Frozen Peaks', { levels: 2, boss: true });
+is('adding a chapter creates its levels', r.newLevels, ['frozenpeaks-1', 'frozenpeaks-2', 'frozenpeaks-Boss']);
+is('and puts them last in the act', s.order.slice(s.order.indexOf('world2-Boss') + 1, s.order.indexOf('finale-1')), ['frozenpeaks-1', 'frozenpeaks-2', 'frozenpeaks-Boss']);
+r = step('lv-add', 'frozenpeaks', 'level'); is('a new level goes before the boss', s.chapters.frozenpeaks.levels, ['frozenpeaks-1', 'frozenpeaks-2', 'frozenpeaks-3', 'frozenpeaks-Boss']);
+step('lv-del', 'frozenpeaks-2'); is('removing a level takes it out of the order', s.order.includes('frozenpeaks-2'), false);
+is('and renumbers the labels', [s.levelLabels['frozenpeaks-1'], s.levelLabels['frozenpeaks-3']], ['Level 1', 'Level 2']);
+is('and keeps it in the removed list', s.bin.levels.frozenpeaks, ['frozenpeaks-2']);
+r = step('lv-add', 'frozenpeaks', 'level'); is('a level key is never reused while its texts are kept', r.newLevels, ['frozenpeaks-4']);
+step('lv-restore', 'frozenpeaks-2'); is('a removed level can be put back', s.chapters.frozenpeaks.levels.includes('frozenpeaks-2'), true);
+is('and lands before the boss', s.chapters.frozenpeaks.levels.indexOf('frozenpeaks-2') < s.chapters.frozenpeaks.levels.indexOf('frozenpeaks-Boss'), true);
+step('lv-move', 'frozenpeaks-2', -1); is('levels can be reordered', s.chapters.frozenpeaks.levels.indexOf('frozenpeaks-2') < s.chapters.frozenpeaks.levels.indexOf('frozenpeaks-Boss'), true);
+step('ch-move', 'frozenpeaks', 1); is('a chapter at the end of an act moves into the next act', s.acts[2].chapters[0], 'frozenpeaks');
+step('ch-del', 'world1'); is('removing a chapter takes its levels out', s.order.some(k => k.startsWith('world1-')), false); is('and keeps it to be put back', !!s.bin.chapters.world1, true);
+step('ch-restore', 'world1'); is('a removed chapter comes back', s.order.includes('world1-Boss'), true);
+step('act-add'); is('an act can be added', s.acts.length, 4); step('act-del', s.acts[3].id); is('and an empty act removed', s.acts.length, 3);
+step('act-del', 'a1'); is('an act with chapters cannot be removed', s.acts.length, 3);
+const before = s.order.length; step('noacts', true); is('switching acts off keeps every level, in one act', [s.acts.length, s.order.length, s.noActs], [1, before, true]);
+step('home', false); is('switching the home off removes the returns', s.returnsAfter, []); step('home', true); is('and on brings them back for real levels only', s.returnsAfter.some(k => /Special$/.test(k)) || !s.returnsAfter.length, false);
+step('lv-del', 'finale-1'); step('lv-add', 'finale', 'seq'); is('a chapter with only a sequence is a special one', s.chapters.finale.kind, 'special');
+is('every level in the order belongs to a chapter', s.order.every(k => (s.chapters[chOf(k)] || { levels: [] }).levels.includes(k)), true);
+console.log(fails ? 'STRUCTURE TEST FAILED: ' + fails : 'STRUCTURE TEST OK'); process.exit(fails ? 1 : 0);
