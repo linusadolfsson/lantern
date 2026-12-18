@@ -16,7 +16,7 @@ Download this repository as a ZIP and unpack it, or clone it.
 ## 2. Start
 
 **Windows:** double-click `start.bat`.
-**Mac:** double-click `start.command`.
+**Mac:** double-click `start.command`. If the Mac refuses to open it ("permission" or "unidentified developer"), open Terminal, type `cd ` and drag the folder into the window, press Enter, then run `sh start.command`.
 **Any terminal:** run `npm start` in the folder.
 
 The setup then walks through these steps:
